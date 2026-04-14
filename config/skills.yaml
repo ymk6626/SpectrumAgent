@@ -1,0 +1,17 @@
+version: 1
+skills:
+  analysis_baseline:
+    description: Basic single-image analysis checklist
+    checklist:
+      - Validate input quality and metadata
+      - Extract core time-frequency features
+      - Classify interference pattern candidates
+      - Compute channel switch recommendation
+      - Generate evidence-backed report
+  trend_multi_image:
+    description: Multi-image trend analysis checklist
+    checklist:
+      - Sort frames by timestamp
+      - Measure occupancy drift over time
+      - Detect burst or sweep trend changes
+      - Adjust confidence by temporal consistency
