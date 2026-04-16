@@ -1,0 +1,14 @@
+agent:
+  profile: v1
+
+  llm:
+    provider: aliyun
+    model: qwen3-max
+
+  memory:
+    # Persistent conversation memory to keep multi-turn attachment mapping stable.
+    store_path: src/agent/assets/memory/conversations.json
+
+  attachments:
+    # Uploaded/copied user files are stored here by session id.
+    upload_root: src/agent/assets/uploads

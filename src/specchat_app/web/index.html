@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpecChat</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-logo">~</div>
+        <div>
+          <div class="brand-name">SpecChat</div>
+          <div class="brand-sub">Spectrum Intelligence Console</div>
+        </div>
+      </div>
+
+      <button id="btnNewChat" class="new-chat">+ 开启新对话</button>
+
+      <div class="history-title">历史对话</div>
+      <div id="historyList" class="history-list"></div>
+    </aside>
+
+    <main class="main-panel">
+      <section id="chatPane" class="chat-pane">
+        <div class="welcome-card">
+          <h1>欢迎来到SpecChat</h1>
+          <p>开始输入你的频谱分析问题。</p>
+        </div>
+      </section>
+
+      <section class="composer">
+        <div class="attachment-row">
+          <label for="fileInput" class="upload-btn">上传 PNG</label>
+          <input id="fileInput" type="file" accept="image/png" />
+          <span id="uploadInfo" class="upload-info">未选择附件</span>
+        </div>
+
+        <div class="input-row">
+          <textarea id="promptInput" placeholder="给 SpecChat 发送消息" rows="3"></textarea>
+          <button id="btnSend" class="send-btn" type="button" aria-label="发送" title="发送">
+            <span class="send-icon send-icon-arrow" aria-hidden="true">➤</span>
+            <span class="send-icon send-icon-stop" aria-hidden="true">■</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="confirmOverlay" class="confirm-overlay hidden">
+    <div class="confirm-dialog">
+      <div class="confirm-title">是否永久删除</div>
+      <div class="confirm-desc">删除后，此会话记录及其本地附件缓存将不可恢复。</div>
+      <div class="confirm-actions">
+        <button id="btnCancelDelete" class="btn-cancel">取消</button>
+        <button id="btnConfirmDelete" class="btn-danger">删除</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="tplUserMsg">
+    <article class="msg user">
+      <div class="msg-head">你</div>
+      <div class="msg-body"></div>
+      <div class="msg-attachment hidden">
+        <img class="msg-attachment-img" alt="上传的时频图" />
+      </div>
+    </article>
+  </template>
+
+  <template id="tplAssistantMsg">
+    <article class="msg assistant">
+      <div class="msg-head">SpecChat</div>
+      <details class="thought-box" open>
+        <summary>深度思考</summary>
+        <pre class="thought-text"></pre>
+      </details>
+      <div class="final-box">
+        <div class="final-title">正式回答</div>
+        <div class="final-text"></div>
+      </div>
+      <div class="msg-inline-images"></div>
+      <div class="msg-actions hidden">
+        <button class="msg-action-btn btn-regenerate" type="button">重新生成</button>
+        <button class="msg-action-btn btn-copy" type="button">复制内容</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

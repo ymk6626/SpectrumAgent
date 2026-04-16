@@ -1,0 +1,8 @@
+exp_models/
+.vscode/
+
+# Python bytecode cache directories
+**/__pycache__/
+**/_pycache_/
+
+.env
